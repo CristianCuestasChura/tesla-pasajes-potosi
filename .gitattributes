@@ -1,0 +1,3 @@
+# Mantener scripts POSIX con saltos de línea LF incluso en clones de Windows.
+*.sh text eol=lf
+Dockerfile text eol=lf
