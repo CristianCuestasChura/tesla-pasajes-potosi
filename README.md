@@ -2,6 +2,10 @@
 
 Código fuente de TESLA para **ejecución local real** con PHP 8.3, Apache, MariaDB/InnoDB, HTML, CSS y JavaScript. Las rutas iniciales son registros de **demostración**: no constituyen una oferta pública de una empresa real. El sistema incluye API, usuarios, reservas, ventas y boletos con QR de autenticidad verificable. No almacena datos bancarios ni procesa automáticamente pagos con una entidad financiera.
 
+## Cambio de prueba realizado desde ChatGPT
+
+En la rama `mejora/primera-prueba-chatgpt` se incorporaron tres mejoras fáciles de verificar: un aviso visible de **demostración académica** en la portada, un enlace accesible **Saltar al contenido principal** (visible al pulsar Tab) y el estilo visual de ambos elementos. No se modificaron los flujos de reservas, pagos, base de datos ni QR. Para ver el aviso en la web, la rama debe integrarse y la aplicación debe volver a desplegarse o reconstruirse localmente.
+
 ## 1. Instalarlo en tu computadora (Windows / Linux / macOS)
 
 **Requisitos:** Docker Desktop en ejecución, Python 3 para generar el archivo de configuración y un navegador. En Windows, puedes ejecutar estos comandos desde **PowerShell**, situado en la carpeta que contiene `docker-compose.yml`:
