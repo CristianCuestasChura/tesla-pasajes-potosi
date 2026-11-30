@@ -1,0 +1,24 @@
+TESLA PASAJES POTOSÍ — INSTALACIÓN EN WINDOWS (sin configurar BD a mano)
+
+1) Instala Docker Desktop y Python 3; reinicia si se solicita.
+2) Descomprime TESLA_Pasajes_Potosi_FULL.zip y abre la carpeta principal.
+3) Abre PowerShell dentro de la carpeta (clic derecho → Abrir en Terminal).
+4) Escribe: py bin/create_env.py
+   Anota las contraseñas mostradas y NO publiques el archivo .env.
+5) Escribe: docker compose up -d --build
+6) Escribe: docker compose ps  (debe aparecer web y db sin errores)
+7) Abre: http://localhost:8080
+8) En 'Personal TESLA', entra con admin y la clave generada en el paso 4.
+9) Para ver la base: docker compose exec db mariadb -u tesla_app -p tesla
+   Escribe la contraseña DB_PASSWORD que hay en .env (no se muestra en pantalla).
+10) Ejecuta: py tests/run_smoke.py
+    Para probar operaciones protegidas, lee README sección 6.
+
+Si Docker muestra un error de puerto, consulta README (8080→8081).
+Si aparece error de base de datos, mira: docker compose logs web
+Para detener sin borrar datos: docker compose down
+Para volver a abrirlo otro día: docker compose up -d
+
+Para escanear el QR con el celular, lee el apartado de IP local en README.
+
+IMPORTANTE QR: el boleto lleva un QR funcional de verificación. Para cobrar por QR bancario, tu banco debe habilitar un QR de comercio y tu personal debe verificar depósitos; la app no procesa automáticamente transferencias.

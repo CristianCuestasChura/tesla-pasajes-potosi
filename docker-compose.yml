@@ -1,0 +1,39 @@
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Configura DB_ROOT_PASSWORD en .env}
+      MARIADB_DATABASE: ${DB_DATABASE:-tesla}
+      MARIADB_USER: ${DB_USERNAME:-tesla_app}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Configura DB_PASSWORD en .env}
+      TZ: America/La_Paz
+    volumes:
+      - tesla_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [internal]
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      TZ: America/La_Paz
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+    volumes:
+      - tesla_logs:/var/www/tesla/var
+networks:
+  internal:
+volumes:
+  tesla_db:
+  tesla_logs:

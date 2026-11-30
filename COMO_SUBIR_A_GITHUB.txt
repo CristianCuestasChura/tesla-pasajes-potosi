@@ -1,0 +1,22 @@
+PROYECTO TESLA — SUBIR A GITHUB
+Repositorio: https://github.com/CristianCuestasChura/tesla-pasajes-potosi
+
+1) Instala Git para Windows: https://git-scm.com/downloads
+2) Extrae este ZIP en tu computadora.
+3) Abre PowerShell en la carpeta que contiene SUBIR_A_GITHUB.ps1.
+4) Ejecuta:
+   powershell -ExecutionPolicy Bypass -File .\SUBIR_A_GITHUB.ps1
+5) Inicia sesión en GitHub si Git te pide autorización.
+6) Comprueba el repositorio en el navegador.
+
+El script copia el codigo en una carpeta nueva llamada tesla-pasajes-potosi-github,
+crea un commit y lo sube a la rama main. NO sube .env ni contraseñas locales.
+
+PARA EJECUTAR LA WEB DESPUES DE SUBIR
+   python bin/create_env.py
+   docker compose up -d --build
+   Abre http://localhost:8080
+
+Recuerda: GitHub almacena el codigo, no pone automaticamente la web en linea.
+El QR de boleto se puede verificar con el servidor; el QR bancario real necesita
+el codigo de tu banco y la verificacion manual del abono.
