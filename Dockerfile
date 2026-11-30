@@ -5,6 +5,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3 python3
 WORKDIR /var/www/tesla
 COPY . /var/www/tesla/
 COPY deploy/apache.conf /etc/apache2/sites-available/000-default.conf
-RUN mkdir -p /var/www/tesla/var && chown -R www-data:www-data /var/www/tesla/var /var/www/tesla/public && chmod +x /var/www/tesla/bin/entrypoint.sh
+# Windows/Git puede convertir scripts de shell a CRLF; el shebang de Linux exige LF.
+# Normalizar dentro de la imagen también cubre clones anteriores con autocrlf=true.
+RUN sed -i 's/\r$//' /var/www/tesla/bin/entrypoint.sh \
+    && mkdir -p /var/www/tesla/var \
+    && chown -R www-data:www-data /var/www/tesla/var /var/www/tesla/public \
+    && chmod +x /var/www/tesla/bin/entrypoint.sh
 EXPOSE 80
 ENTRYPOINT ["/var/www/tesla/bin/entrypoint.sh"]
