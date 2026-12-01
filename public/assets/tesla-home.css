@@ -1,0 +1,297 @@
+/* TESLA portada 2026 · estilo inspirado en las capturas aportadas por el usuario.
+   Se carga solo en index.php: las páginas ticket.php / verify.php conservan su aspecto.
+   Fotografía ilustrativa: Rupesh Prazapati / Pexels (12711538), licencia Pexels. */
+body.tesla-home{
+  --tesla-ink:#102f34;--tesla-teal:#155e61;--tesla-deep:#062c37;
+  --tesla-gold:#f5cf86;--tesla-page:#f5f8f5;--tesla-pale:#e8f1ed;
+  --tesla-border:#dce4df;--red:#146267;--red2:#104a4d;--muted:#5c747d;
+  --bg:#f5f8f5;--white:#fff;--card:#fff;
+  background:var(--tesla-page);color:var(--tesla-ink);
+  font-family:'DM Sans',Arial,sans-serif;
+  font-size:16px;line-height:1.55
+}
+.tesla-home h1,.tesla-home h2,.tesla-home h3,.tesla-home h4{font-family:'Plus Jakarta Sans','DM Sans',sans-serif;letter-spacing:-.045em;color:inherit}
+.tesla-home .navbar{
+  position:relative;top:auto;z-index:30;box-shadow:none;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  width:100%;height:104px;min-height:104px;padding:15px max(28px,calc((100vw - 1170px)/2));
+  background:#fff;border-bottom:1px solid #e8eeea;backdrop-filter:none
+}
+.tesla-home .navbar .logo,.tesla-home .site-footer .logo{display:inline-flex;align-items:center;gap:16px;color:var(--tesla-ink);white-space:normal;flex-shrink:0}
+.tesla-home .brand-mark{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:58px;height:58px;border-radius:18px;background:#062d36;color:#f6ce87;box-shadow:0 7px 16px #0829341f}
+.tesla-home .brand-mark svg{width:30px;height:30px}
+.tesla-home .brand-name{display:flex;flex-direction:column;line-height:1.1}
+.tesla-home .brand-name strong{font-size:32px;font-weight:850;letter-spacing:.17em}
+.tesla-home .brand-name small{margin-top:7px;color:#577079;font-size:10px;font-weight:800;letter-spacing:1.55px;white-space:normal;max-width:none}
+.tesla-home .navbar nav{display:flex;align-items:center;gap:22px;width:auto;font-size:12px;font-weight:800}
+.tesla-home .navbar nav a{color:#233d44;padding:10px 0;white-space:nowrap}
+.tesla-home .navbar nav a:hover{color:#137174}
+.tesla-home .navbar nav a:after{background:#f0c272}
+.tesla-home .nav-demo-link{margin:0;background:#0e5155;color:#fff;border-color:#0e5155;border-radius:12px;padding:11px 14px;box-shadow:none;white-space:nowrap;font-size:12px;font-weight:800}
+.tesla-home .nav-demo-link:hover{background:#137275}
+.tesla-home .mobile-panel-link{display:none}
+.tesla-home .nav-toggle{display:none;align-items:center;justify-content:center;background:#fff;color:#16393f;border:1px solid #d7dfdc;border-radius:14px;font-size:16px;font-weight:800;min-height:48px;padding:10px 22px;box-shadow:none}
+.tesla-home .nav-toggle:hover{background:#f4f7f5}
+.tesla-home .skip-link:focus{background:#fff;color:#082f35;outline:3px solid #e7b861}
+.tesla-home :is(a,button,input,select):focus-visible{outline:3px solid #e6b968;outline-offset:2px}
+.tesla-home #inicio,.tesla-home #buscar,.tesla-home #destinos,.tesla-home #empresas,.tesla-home #reservas,.tesla-home #personal{scroll-margin-top:18px}
+
+/* Portada fotográfica */
+.tesla-home .hero{
+  position:relative;isolation:isolate;display:flex;align-items:flex-start;
+  min-height:590px;width:100%;overflow:hidden;background:#103640;
+  border:0
+}
+.tesla-home .hero::before,.tesla-home .hero:before{content:none}
+.tesla-home .hero-cover{
+  position:absolute;inset:0;z-index:-2;
+  background-color:#123943;
+  background-image:
+    linear-gradient(90deg,rgba(4,31,41,.92) 0%,rgba(6,41,50,.82) 36%,rgba(7,41,49,.4) 77%,rgba(7,41,49,.24)),
+    linear-gradient(0deg,rgba(3,34,41,.58),transparent 60%),
+    url('https://images.pexels.com/photos/12711538/pexels-photo-12711538.jpeg?auto=compress&cs=tinysrgb&w=1920');
+  background-repeat:no-repeat;background-size:cover;background-position:center 54%;
+  transform:scale(1.005)
+}
+.tesla-home .hero-glow,.tesla-home .hero-art{display:none}
+.tesla-home .hero-content{
+  position:relative;z-index:1;box-sizing:border-box;width:min(1160px,calc(100% - 72px));
+  max-width:1160px;margin:0 auto;padding:101px 0 162px
+}
+.tesla-home .eyebrow{display:flex;align-items:center;gap:13px;color:#9b753a;font-size:13px;letter-spacing:3.5px;font-weight:900;text-transform:uppercase}
+.tesla-home .gold-rule{display:inline-block;width:34px;height:3px;flex:0 0 34px;background:var(--tesla-gold);border-radius:4px}
+.tesla-home .hero .eyebrow{color:var(--tesla-gold);margin-bottom:29px}
+.tesla-home .hero h1{max-width:790px;color:white;font-size:clamp(46px,5.3vw,75px);line-height:1.13;letter-spacing:-.054em;margin-bottom:25px}
+.tesla-home .hero h1 em{font-style:normal;color:var(--tesla-gold)}
+.tesla-home .hero-copy{max-width:630px;font-size:clamp(17px,1.8vw,23px);line-height:1.75;color:#f4f7f6;margin-bottom:27px}
+.tesla-home .demo-notice{display:inline-flex;align-items:center;max-width:100%;font-size:14px;font-weight:750;line-height:1.45;letter-spacing:0;color:#fff;background:rgba(11,48,57,.48);border:1px solid #d3e0e5a8;border-radius:999px;padding:11px 18px;margin:0;box-shadow:none}
+.tesla-home .hero-stats{display:none}
+
+/* Formulario: tarjeta superpuesta a la portada */
+.tesla-home .search-shell{
+  position:relative;z-index:3;width:min(1160px,calc(100% - 48px));
+  max-width:1160px;margin:-96px auto 0;padding:34px 38px 30px;
+  background:#fff;color:var(--tesla-ink);border:1px solid #dce4df;
+  border-top:6px solid var(--tesla-gold);border-radius:25px;
+  box-shadow:0 22px 42px #1a3c3c14
+}
+.tesla-home .search-shell .section-heading{margin:0 0 19px}
+.tesla-home .search-shell .section-heading h2{font-size:clamp(25px,2.8vw,36px);letter-spacing:-.05em;margin:0;color:var(--tesla-ink)}
+.tesla-home #searchForm{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px 16px;
+  align-items:start
+}
+.tesla-home #searchForm label{min-width:0;display:block;flex:none;font-size:14px;font-weight:800;color:var(--tesla-ink)}
+.tesla-home #searchForm label span{display:block;color:var(--tesla-ink);font-size:14px;font-weight:800;margin-bottom:7px}
+.tesla-home #searchForm :is(select,input){
+  display:block;width:100%;min-width:0;height:63px;margin:0;padding:0 17px;
+  font-size:16px;font-weight:750;color:#113840;background:#f8faf9;border:1.5px solid #dce3e0;
+  border-radius:14px;outline-offset:2px;box-shadow:0 2px 0 #0c362505
+}
+.tesla-home #searchForm :is(select,input):focus{outline:2px solid #1b767e;border-color:#1c7c7f}
+.tesla-home #searchForm select{cursor:pointer}
+.tesla-home #searchForm .passengers-note{
+  grid-column:1/-1;order:4;font-size:12px;color:#617b7f;margin:-10px 0 0
+}
+.tesla-home #searchForm .search-submit{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;
+  background:#176469;color:#fff;border:0;border-radius:15px;font-size:18px;font-weight:900;
+  width:100%;height:65px;margin-top:2px;padding:10px 24px;box-shadow:0 9px 20px #15535816;
+  transition:transform .16s,background .16s
+}
+.tesla-home #searchForm .search-submit:hover{background:#0c4e54;transform:translateY(-2px)}
+.tesla-home #searchForm .search-submit svg{flex-shrink:0}
+.tesla-home .result-list{margin-top:25px}
+.tesla-home .departure-card{background:#f8faf9;border-color:#d9e4df}
+.tesla-home .departure-card .fare{color:#145f62}
+.tesla-home .departure-card button{background:#176469;border-radius:9px}
+.tesla-home #searchResults .callout{background:#f2f7f4;color:#25484a;border:1px solid #ccded6}
+
+/* Destinos: tarjetas blancas 2 columnas en móvil */
+.tesla-home .destinations{max-width:1160px;margin:0 auto;padding:92px 0 72px}
+.tesla-home .destinations .section-heading{margin-bottom:35px}
+.tesla-home .destinations .section-heading .eyebrow{color:#8b6936;margin:0 0 19px}
+.tesla-home .destinations h2{color:var(--tesla-ink);font-size:clamp(32px,3.8vw,48px);margin-bottom:8px}
+.tesla-home .destinations .section-heading>p:last-child{font-size:18px;color:#617982;margin:0}
+.tesla-home .destination-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
+.tesla-home .destination-card{
+  min-height:226px;padding:24px 20px;border:1.5px solid #dce4de;border-radius:21px;
+  background:#fff;color:var(--tesla-ink);
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  box-shadow:0 4px 10px #14373504;transition:transform .16s,border-color .16s,box-shadow .16s
+}
+.tesla-home .destination-card::after{content:none}
+.tesla-home .destination-card:hover{transform:translateY(-3px);border-color:#a0c9bd;box-shadow:0 13px 25px #244c4712}
+.tesla-home .destination-icon{width:56px;height:56px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;border-radius:16px;background:#e8f1ef;color:#116064;align-self:flex-start
+}
+.tesla-home .destination-card h3{font-size:25px;font-weight:900;letter-spacing:-.035em;line-height:1.18;margin:0 0 3px;color:var(--tesla-ink);overflow-wrap:anywhere}
+.tesla-home .destination-card p{font-size:14px;font-weight:800;color:#617a82;margin:0 0 17px}
+.tesla-home .destination-card .text-link{font-size:15px;font-weight:900;color:#166266;border:0;background:none;padding:0;margin-top:auto;text-align:left;display:inline-flex;align-items:center;gap:8px}
+.tesla-home .destination-card .text-link span{color:inherit;font-size:17px}
+.tesla-home .destination-card .text-link:disabled{color:#798d8c;cursor:not-allowed}
+.tesla-home .destination-card .text-link:disabled:hover{text-decoration:none}
+.tesla-home .route-disclaimer{color:#6c8485;margin:22px 0 0;font-size:12px}
+
+/* Franja de prestaciones y panel para empresas */
+.tesla-home .benefits{max-width:none;margin:0;padding:30px max(26px,calc((100vw - 1160px)/2));background:#e8f0ec;text-align:left}
+.tesla-home .benefit-grid{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px}
+.tesla-home .benefit-grid>div{
+  flex:1 1 180px;display:flex;align-items:center;gap:14px;border:none;padding:8px 0;
+  color:var(--tesla-ink);background:transparent;border-radius:0;font-size:18px;font-weight:850;text-align:left
+}
+.tesla-home .benefit-grid svg{flex-shrink:0;color:#156367}
+.tesla-home .business-section{
+  box-sizing:border-box;max-width:1160px;margin:72px auto 60px;
+  padding:54px 58px;display:grid;grid-template-columns:1.12fr .88fr;gap:42px;align-items:center;
+  border:none;border-radius:34px;background:linear-gradient(118deg,#062a39 0%,#114f54 74%,#145c56 100%);
+  box-shadow:none;color:#fff
+}
+.tesla-home .business-copy .eyebrow,.tesla-home .business-feature-grid .eyebrow{margin:0 0 22px;color:var(--tesla-gold);font-size:12px;letter-spacing:3.1px}
+.tesla-home .business-copy h2{max-width:unset;font-size:clamp(30px,3.1vw,48px);letter-spacing:-.045em;line-height:1.17;color:white;margin:0 0 27px}
+.tesla-home .business-copy>p:not(.eyebrow){color:#e0eef0;font-size:17px;line-height:1.85;max-width:600px;margin:0 0 27px}
+.tesla-home .business-copy .business-cta{
+  min-height:64px;max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:20px;
+  background:var(--tesla-gold);color:#082f35;border:0;border-radius:14px;padding:17px 25px;
+  font-size:16px;font-weight:900;box-shadow:none;white-space:normal;text-align:center
+}
+.tesla-home .business-copy .business-cta:hover{background:#ffe0a4}
+.tesla-home .business-feature-grid{
+  display:block;padding:31px 30px;border:1.5px solid #77969c8c;border-radius:25px;
+  background:rgba(4,33,48,.22)
+}
+.tesla-home .business-feature-grid .eyebrow{margin-bottom:16px}
+.tesla-home .business-feature{display:flex;align-items:center;gap:19px;border:none;border-bottom:1px solid #6c8f9780;
+  border-radius:0;padding:17px 0;background:transparent;color:#fff;font-size:16px;line-height:1.4
+}
+.tesla-home .business-feature:last-child{border-bottom:0;padding-bottom:5px}
+.tesla-home .business-feature svg{color:var(--tesla-gold);flex:0 0 auto}
+.tesla-home .business-feature span{color:#fff}
+
+/* Las funciones del sistema continúan disponibles después de la portada. */
+.tesla-home .panel{max-width:1160px;background:#0e2d38;border-color:#34515d;box-shadow:none}
+.tesla-home .panel :is(h2,h3,h4){color:white}
+.tesla-home .panel .section-heading>.eyebrow{color:var(--tesla-gold)}
+.tesla-home .panel .button-primary{background:#166569;color:white;box-shadow:none}
+.tesla-home .panel .button-primary:hover{background:#207c80}
+.tesla-home #loginForm{display:flex;align-items:flex-end;flex-wrap:wrap}
+.tesla-home #loginForm label{min-width:180px;flex:1}
+.tesla-home #loginForm label,.tesla-home #loginForm label span{color:#e5f1f2}
+.tesla-home .staff-tabs button.selected{border-color:var(--tesla-gold)}
+.tesla-home .reserve-panel .stacked-form label{color:#ebf2f4}
+.tesla-home .reserve-panel .stacked-form label input{color:#112f36}
+.tesla-home .seat{color:#1b334b}
+.tesla-home .table-scroll{max-width:100%}
+
+/* Pie de página como referencia */
+.tesla-home .site-footer{
+  background:#fff;border-top:1px solid #dee5df;padding:34px max(24px,calc((100vw - 1160px)/2)) 22px;
+  color:var(--tesla-ink)
+}
+.tesla-home .site-footer .footer-inner{
+  display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:20px;
+  max-width:1160px;margin:0 auto
+}
+.tesla-home .site-footer .footer-wordmark{font-size:30px;font-weight:900;letter-spacing:.18em}
+.tesla-home .site-footer .footer-city{font-size:15px;justify-self:end}
+.tesla-home .site-footer .footer-inner p{font-size:15px;color:#163d43;margin:0}
+.tesla-home .site-footer .footer-admin{font-size:15px;color:#143e44;border:0;background:transparent;padding:0;justify-self:end}
+.tesla-home .site-footer .footer-admin:hover{background:none;color:#1b7779}
+.tesla-home .site-footer .footer-attribution{max-width:1160px;margin:22px auto 0;padding-top:14px;
+  border-top:1px solid #e8eeea;font-size:11px;line-height:1.6;color:#6e8583
+}
+.tesla-home .site-footer .footer-attribution a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:1180px){
+  .tesla-home .destinations,.tesla-home .business-section{margin-left:24px;margin-right:24px}
+  .tesla-home .navbar{padding-left:24px;padding-right:24px;gap:15px}
+  .tesla-home .navbar nav{gap:14px}
+}
+@media(max-width:1050px){
+  .tesla-home .navbar .brand-name strong{font-size:28px}
+  .tesla-home .brand-mark{width:53px;height:53px}
+  .tesla-home .navbar nav{display:none;order:5;width:100%;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:10px 0 14px;border-top:1px solid #e0e8e3}
+  .tesla-home .navbar nav.open{display:flex}
+  .tesla-home .navbar{height:auto;min-height:87px;flex-wrap:wrap}
+  .tesla-home .navbar nav a{padding:12px 4px;width:100%;color:#153e44}
+  .tesla-home .nav-toggle{display:inline-flex}
+  .tesla-home .nav-demo-link{margin-left:auto}
+  .tesla-home .mobile-panel-link{display:none}
+  .tesla-home .destination-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tesla-home .business-section{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:700px){
+  .tesla-home .navbar{min-height:91px;padding:12px 18px;gap:8px}
+  .tesla-home .brand-mark{width:58px;height:58px;border-radius:16px}
+  .tesla-home .brand-name strong{font-size:30px!important;letter-spacing:.12em}
+  .tesla-home .brand-name small{font-size:8px;letter-spacing:1.45px;line-height:1.25}
+  .tesla-home .navbar .logo{gap:12px}
+  .tesla-home .nav-demo-link{display:none}
+  .tesla-home .nav-toggle{margin-left:auto;min-height:51px;padding:10px 20px;font-size:17px}
+  .tesla-home .mobile-panel-link{display:block}
+  .tesla-home .hero{min-height:430px}
+  .tesla-home .hero-cover{background-position:59% center;
+    background-image:linear-gradient(90deg,rgba(5,34,42,.91),rgba(6,38,46,.66) 60%,rgba(5,39,44,.34)),
+    linear-gradient(0deg,rgba(2,34,39,.68),transparent 65%),
+    url('https://images.pexels.com/photos/12711538/pexels-photo-12711538.jpeg?auto=compress&cs=tinysrgb&w=1000')
+  }
+  .tesla-home .hero-content{width:calc(100% - 48px);margin:0 auto;padding:69px 0 126px}
+  .tesla-home .hero .eyebrow{font-size:11px;letter-spacing:2.8px;line-height:1.45;gap:12px;margin-bottom:22px}
+  .tesla-home .gold-rule{width:24px;flex-basis:24px}
+  .tesla-home .hero h1{font-size:clamp(31px,8.2vw,50px);line-height:1.13;margin:0 0 19px}
+  .tesla-home .hero-copy{font-size:17px;line-height:1.72;margin:0 0 19px}
+  .tesla-home .demo-notice{font-size:12px;padding:8px 14px}
+  .tesla-home .search-shell{width:calc(100% - 32px);margin:-49px 16px 0;padding:25px 17px 21px;border-radius:20px;border-top-width:5px}
+  .tesla-home .search-shell .section-heading h2{font-size:clamp(22px,5.8vw,30px);line-height:1.22;margin:0 0 2px}
+  .tesla-home #searchForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}
+  .tesla-home #searchForm label span{font-size:12px;line-height:1.25;min-height:17px}
+  .tesla-home #searchForm label{min-width:0}
+  .tesla-home #searchForm :is(select,input){height:55px;border-radius:12px;padding:0 12px;font-size:14px}
+  .tesla-home #searchForm .search-submit{height:58px;margin-top:0;font-size:15px;border-radius:12px}
+  .tesla-home #searchForm .passengers-note{font-size:11px}
+  .tesla-home .destinations{margin:0 16px;padding:56px 0 46px}
+  .tesla-home .destinations .section-heading{margin-bottom:26px}
+  .tesla-home .destinations .section-heading .eyebrow{font-size:11px;letter-spacing:2.8px;margin-bottom:17px}
+  .tesla-home .destinations h2{font-size:clamp(28px,7vw,38px);margin-bottom:5px}
+  .tesla-home .destinations .section-heading>p:last-child{font-size:15px}
+  .tesla-home .destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tesla-home .destination-card{padding:20px 15px;min-height:203px;border-radius:18px}
+  .tesla-home .destination-icon{height:48px;width:48px;border-radius:13px;margin-bottom:18px}
+  .tesla-home .destination-icon svg{height:23px;width:23px}
+  .tesla-home .destination-card h3{font-size:clamp(19px,5vw,24px)}
+  .tesla-home .destination-card p{font-size:12px;margin:6px 0 13px}
+  .tesla-home .destination-card .text-link{font-size:13px;gap:4px}
+  .tesla-home .route-disclaimer{font-size:11px;margin-top:18px}
+  .tesla-home .benefits{padding:24px 22px}
+  .tesla-home .benefit-grid{flex-direction:column;gap:14px}
+  .tesla-home .benefit-grid>div{flex:auto;padding:0;gap:12px;font-size:16px}
+  .tesla-home .benefit-grid svg{height:22px;width:22px}
+  .tesla-home .business-section{margin:32px 16px 45px;padding:34px 25px;border-radius:30px;gap:25px}
+  .tesla-home .business-copy .eyebrow,.tesla-home .business-feature-grid .eyebrow{font-size:11px;letter-spacing:2.65px;line-height:1.5}
+  .tesla-home .business-copy h2{font-size:clamp(27px,7vw,39px);line-height:1.12;margin:0 0 23px}
+  .tesla-home .business-copy>p:not(.eyebrow){font-size:16px;line-height:1.8;margin-bottom:22px}
+  .tesla-home .business-copy .business-cta{min-height:59px;padding:13px 20px;font-size:14px;border-radius:13px}
+  .tesla-home .business-feature-grid{padding:22px 20px;border-radius:23px}
+  .tesla-home .business-feature{font-size:15px;gap:15px}
+  .tesla-home .panel{margin:30px 16px;padding:25px 20px}
+  .tesla-home .reserve-panel,.tesla-home .booking-grid{grid-template-columns:1fr;gap:22px}
+  .tesla-home .staff-form,.tesla-home .admin-grid{grid-template-columns:1fr}
+  .tesla-home .staff-form .check-row,.tesla-home .staff-form button{grid-column:1}
+  .tesla-home .site-footer{padding:27px 22px 21px}
+  .tesla-home .site-footer .footer-wordmark{font-size:26px}
+  .tesla-home .site-footer .footer-city{font-size:13px}
+  .tesla-home .site-footer .footer-inner p,.tesla-home .site-footer .footer-admin{font-size:14px}
+}
+@media(max-width:360px){
+  .tesla-home .navbar .brand-name strong{font-size:25px!important}
+  .tesla-home .brand-name small{font-size:7px}
+  .tesla-home .brand-mark{width:50px;height:50px}
+  .tesla-home .nav-toggle{padding:8px 13px}
+  .tesla-home .hero-content{width:calc(100% - 36px)}
+  .tesla-home .search-shell{margin-left:10px;margin-right:10px;width:calc(100% - 20px)}
+  .tesla-home #searchForm :is(select,input){font-size:13px;padding:0 8px}
+  .tesla-home .destination-card{padding:17px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tesla-home *{scroll-behavior:auto!important}
+  .tesla-home .destination-card,.tesla-home .search-submit{transition:none!important}
+}
