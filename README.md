@@ -6,6 +6,18 @@ Código fuente de TESLA para **ejecución local real** con PHP 8.3, Apache, Mari
 
 En la rama `mejora/primera-prueba-chatgpt` se incorporaron tres mejoras fáciles de verificar: un aviso visible de **demostración académica** en la portada, un enlace accesible **Saltar al contenido principal** (visible al pulsar Tab) y el estilo visual de ambos elementos. No se modificaron los flujos de reservas, pagos, base de datos ni QR. Para ver el aviso en la web, la rama debe integrarse y la aplicación debe volver a desplegarse o reconstruirse localmente.
 
+## Diseño de portada (capturas TESLA, noviembre 2026)
+
+La portada pública se rediseñó para acercarse a las **capturas de referencia facilitadas por el propietario**: encabezado blanco con insignia de bus, portada fotográfica, turquesa oscuro y dorado, buscador de cuatro campos, tarjetas claras de destinos, franja de prestaciones y sección para empresas. El nuevo estilo está aislado en `public/assets/tesla-home.css` y se carga solamente desde `public/index.php`.
+
+- La fotografía de la cabecera es **ilustrativa** (Rupesh Prazapati, [Pexels: Bus Transport on the Mountain Road](https://www.pexels.com/photo/bus-transport-on-the-mountain-road-12711538/), licencia Pexels). Se carga desde un servidor externo, por lo que sin conexión a internet se verá el fondo de color, no la foto. No se presenta como fotografía real de Potosí ni de una flota propia de TESLA.
+- Las cinco tarjetas muestran destinos de ejemplo; el frontend **desactiva «Ver salidas»** cuando la ruta aún no existe en MariaDB. Las duraciones orientativas son textos visuales de referencia y **no constituyen horarios confirmados**.
+- El selector de pasajeros muestra solamente **1**, porque la API de reserva actual opera con un asiento por reserva. No simula selección múltiple todavía.
+- Todos los formularios existentes (búsqueda, reserva, consulta, boletería, administración y QR) conservan sus identificadores para seguir trabajando con el backend actual.
+- Para ver los cambios después de fusionar en `main` y ejecutar la app localmente: `git pull origin main` y `docker compose up -d --build`; después abrir `http://localhost:8080` y recargar con Ctrl+F5. **No usar `docker compose down -v`**, que borra la BD persistente.
+
+**Validación previa a la integración:** comprobación estática de IDs únicos, enlaces internos, sintaxis de JavaScript, presencia de formularios originales y balance de llaves CSS. La visualización real y las reservas HTTP deben comprobarse en navegador con Docker; no se declaran pruebas funcionales realizadas sin ejecutarlas.
+
 ## 1. Instalarlo en tu computadora (Windows / Linux / macOS)
 
 **Requisitos:** Docker Desktop en ejecución, Python 3 para generar el archivo de configuración y un navegador. En Windows, puedes ejecutar estos comandos desde **PowerShell**, situado en la carpeta que contiene `docker-compose.yml`:
