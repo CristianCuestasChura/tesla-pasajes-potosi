@@ -1,9 +1,9 @@
-<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="TESLA - consulta de rutas, reservas y pasajes de Potosí"><title>TESLA | Pasajes desde Potosí</title><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/tesla-home.css"><meta name="theme-color" content="#f7f9f7"></head><body class="tesla-home">
+<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="TESLA - consulta de rutas, reservas y pasajes de Potosí"><title>TESLA | Pasajes desde Potosí</title><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/tesla-home.css"><link rel="stylesheet" href="/assets/mejoras.css"><meta name="theme-color" content="#f7f9f7"></head><body class="tesla-home">
 <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 <header class="navbar">
  <a class="logo" href="#inicio" aria-label="TESLA, inicio"><span class="brand-mark"><svg viewBox="0 0 28 28" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="5.5" width="19" height="16.5" rx="4.5"/><path d="M7 14h14M8 10h12M9 22v2.5M19 22v2.5"/><circle cx="9.5" cy="18.3" r="1.25" fill="currentColor" stroke="none"/><circle cx="18.5" cy="18.3" r="1.25" fill="currentColor" stroke="none"/></svg></span><span class="brand-name"><strong>TESLA</strong><small>TRANSPORTE INTERDEPARTAMENTAL</small></span></a>
- <nav id="primaryNav" aria-label="Menú principal"><a href="#buscar">Buscar pasajes</a><a href="#destinos">Destinos</a><a href="#reservas">Mis reservas</a><a href="#empresas">Para empresas</a><a class="mobile-panel-link" href="#personal">Panel de demostración ↗</a></nav>
- <a class="nav-demo-link" href="#personal">Ver panel demo <span aria-hidden="true">↗</span></a>
+ <nav id="primaryNav" aria-label="Menú principal"><a href="#buscar">Buscar pasajes</a><a href="#destinos">Destinos</a><a href="#reservas">Mis reservas</a><a href="#empresas">Para empresas</a><a class="mobile-panel-link" href="#personal">Acceso personal ↗</a></nav>
+ <a class="nav-demo-link" href="#personal">Acceso personal <span aria-hidden="true">↗</span></a>
  <button class="nav-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primaryNav">Menú</button>
 </header>
 <main id="contenido">
@@ -35,9 +35,19 @@
 </section><section class="benefits" aria-label="Ventajas de TESLA">
  <div class="benefit-grid">
   <div><svg viewBox="0 0 28 28" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="5.5" width="19" height="16.5" rx="4.5"/><path d="M7 14h14M8 10h12M9 22v2.5M19 22v2.5"/><circle cx="9.5" cy="18.3" r="1.25" fill="currentColor" stroke="none"/><circle cx="18.5" cy="18.3" r="1.25" fill="currentColor" stroke="none"/></svg><span>Mapa de asientos</span></div>
-  <div><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>Elige dónde sentarte</span></div>
+  <div><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h6a2 2 0 0 1 2 2v8H8a1 1 0 0 1-1-1V3Z"/><path d="M5 13h14a1 1 0 0 1 1 1v3H5v-4Z"/><path d="M7 17v4M17 17v4"/></svg><span>Elige dónde sentarte</span></div>
   <div><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h18v4a2.3 2.3 0 0 0 0 4v3H3v-3a2.3 2.3 0 0 0 0-4v-4Z"/><path d="M12 7.5v2m0 3v1m0 2v1"/></svg><span>Boleto digital con QR</span></div>
  </div>
+</section>
+<section class="how-it-works" aria-labelledby="howTitle">
+ <div class="section-heading"><h2 id="howTitle">Así de simple</h2></div>
+ <ol class="how-steps">
+  <li><span class="step-num">1</span><strong>Busca</strong><small>Origen, destino y fecha de viaje</small></li>
+  <li><span class="step-num">2</span><strong>Elige tu asiento</strong><small>Directo en el mapa del bus</small></li>
+  <li><span class="step-num">3</span><strong>Reserva</strong><small>Con tus datos básicos; el asiento queda retenido</small></li>
+  <li><span class="step-num">4</span><strong>Paga</strong><small>En boletería o con QR bancario; el personal confirma</small></li>
+  <li><span class="step-num">5</span><strong>Viaja</strong><small>Boleto digital con QR para validar</small></li>
+ </ol>
 </section>
 <section id="empresas" class="business-section" aria-labelledby="businessTitle">
  <div class="business-copy">
