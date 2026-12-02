@@ -7,7 +7,7 @@ $op=(string)($_GET['op']??'');$verb=(string)($_SERVER['REQUEST_METHOD']??'GET');
 try{
  verifyOrigin();
  if($verb==='GET'&&$op==='health'){pdo()->query('SELECT 1');out(['ok'=>true,'service'=>'TESLA','database'=>'MariaDB/InnoDB','time'=>now()]);}
- if($verb==='GET'&&$op==='config'){ $url=cfg('BANK_QR_IMAGE_URL');out(['bank_qr_enabled'=>(bool)(preg_match('~^https://~',$url)),'bank_qr_image_url'=>preg_match('~^https://~',$url)?$url:null,'hold_minutes'=>(int)cfg('HOLD_MINUTES','20')]);}
+ if($verb==='GET'&&$op==='config'){ $url=bankQrImageUrl();out(['bank_qr_enabled'=>$url!==null,'bank_qr_image_url'=>$url,'hold_minutes'=>(int)cfg('HOLD_MINUTES','20')]);}
  if($verb==='GET'&&$op==='routes')out(rows('SELECT id,origin,destination FROM routes WHERE active=1 ORDER BY destination'));
  if($verb==='GET'&&$op==='vehicles')out(rows('SELECT id,label,capacity,plate FROM vehicles WHERE active=1'));
  if($verb==='GET'&&$op==='departures')out(bookings());
