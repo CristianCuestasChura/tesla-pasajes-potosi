@@ -36,6 +36,21 @@ function now():string{return date('Y-m-d H:i:s');}
 function e(string $v):string{return htmlspecialchars($v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function https():bool{return (!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')||($_SERVER['HTTP_X_FORWARDED_PROTO']??'')==='https';}
 function baseUrl():string{return rtrim(cfg('APP_URL',((https()?'https':'http').'://'.($_SERVER['HTTP_HOST']??'localhost:8080'))),'/');}
+
+/** QR de cobro autorizado. El archivo de Yape se conserva en un volumen privado, fuera de Git. */
+function bankQrImageUrl(): ?string {
+    $url=trim(cfg('BANK_QR_IMAGE_URL'));
+    $expiry=trim(cfg('BANK_QR_EXPIRES_AT'));
+    if($expiry!=='' && (!preg_match('/^\\d{4}-\\d{2}-\\d{2}$/',$expiry) || date('Y-m-d')>$expiry))return null;
+    if($url==='/payment-qr.php'){
+        // Para un QR local exigimos fecha de vencimiento explícita.
+        if($expiry==='')return null;
+        $path=dirname(__DIR__).'/var/payment-qr.png';
+        return is_file($path)&&is_readable($path)?$url:null;
+    }
+    return preg_match('~^https://[^\\s]+$~i',$url)?$url:null;
+}
+
 function initSession():void {ini_set('session.use_strict_mode','1');session_name('TESLA_SESS');session_set_cookie_params(['httponly'=>true,'samesite'=>'Lax','secure'=>https(),'path'=>'/']);if(session_status()!==PHP_SESSION_ACTIVE)session_start();if(!isset($_SESSION['csrf']))$_SESSION['csrf']=token();}
 function verifyOrigin():void {if(!in_array($_SERVER['REQUEST_METHOD']??'GET',['POST','PATCH','PUT','DELETE'],true))return;$origin=$_SERVER['HTTP_ORIGIN']??'';if($origin){$host=parse_url($origin,PHP_URL_HOST);if(!$host||$host!==($_SERVER['HTTP_HOST']??'' ) && $host!==explode(':',$_SERVER['HTTP_HOST']??'')[0])fail('Origen no permitido',403);}}
 function staff(bool $admin=false):array{$u=$_SESSION['user']??null;if(!$u)fail('Inicie sesión',401);$row=one('SELECT u.id,u.full_name,u.username,u.active,r.name AS role FROM users u JOIN roles r ON r.id=u.role_id WHERE u.id=?',[$u['id']]);if(!$row||!$row['active'])fail('Sesión inválida',401);if($admin&&$row['role']!=='ADMIN')fail('Acción permitida solo al administrador',403);if(in_array($_SERVER['REQUEST_METHOD']??'GET',['POST','PATCH','PUT','DELETE'],true)){$provided=$_SERVER['HTTP_X_CSRF_TOKEN']??'';if(!hash_equals($_SESSION['csrf']??'',(string)$provided))fail('Token CSRF no válido',403);}return $row;}
