@@ -170,3 +170,18 @@ img,svg{max-width:100%}
   .hero h1{font-size:33px}
   .hero-bus{right:-10%;transform:scale(.48) rotate(-10deg)}
 }
+
+/* Mejoras puntuales dentro del diseño original TESLA */
+.payment-help{margin:-3px 0 4px;color:#bfd0e3;font-size:13px;line-height:1.5}
+.booking-countdown{font-size:15px;font-weight:800;letter-spacing:.01em;color:#b8eddf}
+.booking-countdown.expired{color:#ffbac2}
+.payment-qr-container{margin:17px 0;padding:16px;max-width:440px;border:1px solid #54718b;border-radius:12px;background:#14283b}
+.payment-qr-container[hidden]{display:none!important}
+.payment-qr-container .bank-image{display:block;width:100%;max-width:360px;height:auto;max-height:440px;object-fit:contain;background:white;padding:10px;border-radius:10px;margin:13px auto}
+.payment-warning{font-size:13px;color:#dce6ef;line-height:1.55}
+.report-bars{display:grid;gap:16px;margin-top:22px}
+.report-bar>div:first-child{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.report-bar span{font-size:13px}
+.report-track{height:12px;border-radius:99px;overflow:hidden;background:#30435a;margin-top:7px}
+.report-track>span{display:block;height:100%;background:linear-gradient(90deg,#b93d5a,#f07183);border-radius:99px}
+@media(max-width:520px){.payment-qr-container{padding:12px}.booking-countdown{font-size:14px}.report-bar>div:first-child{flex-direction:column;gap:2px}}
