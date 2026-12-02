@@ -31,9 +31,9 @@ La imagen del QR **no se incluye en GitHub**, porque el repositorio es público.
 5. Verificar la configuración y la imagen:
    ```bash
    curl -s http://localhost:8081/api.php?op=config
-   curl -I http://localhost:8081/payment-qr.php
+   curl -s -o /dev/null -w '%{http_code}\\n' http://localhost:8081/payment-qr.php
    ```
-   Si el proyecto usa el puerto 8080, sustituir 8081 por 8080. La configuración debe mostrar `bank_qr_enabled: true` y `/payment-qr.php` debe responder `200` a una solicitud GET (la ruta solo acepta GET; `curl -I` usa HEAD y puede devolver 405).
+   Si el proyecto usa el puerto 8080, sustituir 8081 por 8080. La configuración debe mostrar `bank_qr_enabled: true` y `/payment-qr.php` debe responder `200` a una solicitud GET.
 
 **Importante:** El QR de la imagen proporcionada indica validez **hasta el 2 de enero de 2027**. TESLA lo desactiva al pasar esa fecha (zona horaria Bolivia). Sustituir la imagen y actualizar la fecha cada vez que Yape emita un QR nuevo. El importe debe coincidir con el precio del pasaje y el titular debe verificarse en Yape antes de transferir.
 
