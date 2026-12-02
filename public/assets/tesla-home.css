@@ -295,3 +295,71 @@ body.tesla-home{
   .tesla-home *{scroll-behavior:auto!important}
   .tesla-home .destination-card,.tesla-home .search-submit{transition:none!important}
 }
+
+
+/* Ajustes responsive: tablet y teléfono sin alterar los formularios ni sus IDs. */
+.tesla-home{min-width:0}
+.tesla-home :is(.hero,.hero-content,.search-shell,.panel,.business-section,.destinations){min-width:0}
+.tesla-home :is(.panel,.staff-view,.booking-grid,.reserve-panel,.admin-grid,.staff-header,.departure-card){min-width:0}
+.tesla-home :is(input,select,textarea){max-width:100%}
+.tesla-home :is(h1,h2,h3,h4,p){overflow-wrap:break-word}
+.tesla-home .table-scroll{overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.tesla-home .table-scroll table{min-width:560px}
+.tesla-home .staff-tabs{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tesla-home .staff-tabs button{flex-shrink:0;white-space:nowrap;min-height:44px}
+.tesla-home .staff-form label,.tesla-home .admin-grid form,.tesla-home .stacked-form label{min-width:0}
+@media(max-width:900px){
+  .tesla-home .booking-grid,.tesla-home .reserve-panel{grid-template-columns:minmax(0,1fr)}
+  .tesla-home .staff-header{flex-wrap:wrap;gap:14px}
+  .tesla-home .staff-form,.tesla-home .admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tesla-home .admin-grid>*{min-width:0}
+  .tesla-home .destinations{max-width:100%}
+}
+@media(max-width:700px){
+  .tesla-home .navbar{align-items:center}
+  .tesla-home .navbar nav{order:10;max-width:100%;max-height:calc(100dvh - 100px);overflow-y:auto}
+  .tesla-home .navbar nav a{min-height:44px;display:flex;align-items:center}
+  .tesla-home .hero-content{min-width:0}
+  .tesla-home .hero h1{overflow-wrap:normal}
+  .tesla-home .search-shell,.tesla-home .panel,.tesla-home .business-section{box-sizing:border-box;max-width:calc(100% - 32px)}
+  .tesla-home #loginForm{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+  .tesla-home #loginForm label{min-width:0;width:100%}
+  .tesla-home #loginForm button{width:100%}
+  .tesla-home .staff-form,.tesla-home .admin-grid{grid-template-columns:minmax(0,1fr)}
+  .tesla-home .staff-form button,.tesla-home .staff-form .check-row{grid-column:auto}
+  .tesla-home .staff-header button{width:auto}
+  .tesla-home .reserve-panel>*,.tesla-home .booking-grid>*{min-width:0}
+  .tesla-home .site-footer .footer-inner{grid-template-columns:minmax(0,1fr)}
+  .tesla-home .site-footer .footer-city,.tesla-home .site-footer .footer-admin{justify-self:start}
+}
+@media(max-width:430px){
+  .tesla-home .navbar{min-height:73px;padding:10px 12px;gap:6px}
+  .tesla-home .navbar .logo{gap:8px}
+  .tesla-home .brand-mark{width:44px;height:44px;border-radius:13px}
+  .tesla-home .brand-mark svg{width:25px;height:25px}
+  .tesla-home .navbar .brand-name strong{font-size:23px!important;letter-spacing:.08em}
+  .tesla-home .brand-name small{font-size:7px;letter-spacing:.7px;max-width:128px}
+  .tesla-home .nav-toggle{min-height:44px;padding:8px 12px}
+  .tesla-home .hero{min-height:390px}
+  .tesla-home .hero-content{padding-top:54px;padding-bottom:105px;width:calc(100% - 32px)}
+  .tesla-home .hero h1{font-size:clamp(30px,9vw,40px)}
+  .tesla-home .hero-copy{font-size:15px;line-height:1.6}
+  .tesla-home .search-shell{width:calc(100% - 24px);max-width:calc(100% - 24px);margin:-39px 12px 0;padding:22px 15px}
+  .tesla-home #searchForm{grid-template-columns:minmax(0,1fr);gap:13px}
+  .tesla-home #searchForm label{width:100%}
+  .tesla-home #searchForm :is(select,input){width:100%;height:48px;font-size:16px}
+  .tesla-home #searchForm .search-submit{height:52px;min-height:48px;margin:0;font-size:16px}
+  .tesla-home #searchForm .passengers-note{margin:0}
+  .tesla-home .destination-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .tesla-home .destination-card{min-height:0;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:13px;align-items:start;padding:17px}
+  .tesla-home .destination-icon{grid-row:1/4;margin:0;width:44px;height:44px}
+  .tesla-home .destination-card h3{font-size:20px;margin:0}
+  .tesla-home .destination-card p{margin:5px 0 9px}
+  .tesla-home .destination-card .text-link{margin:0}
+  .tesla-home .business-section{margin-left:12px;margin-right:12px;max-width:calc(100% - 24px);padding:25px 18px}
+  .tesla-home .business-feature-grid{padding:18px 14px}
+  .tesla-home .panel{margin-left:12px;margin-right:12px;max-width:calc(100% - 24px);padding:20px 15px}
+  .tesla-home .seat{min-width:0}
+  .tesla-home .staff-tabs button{padding:11px 14px}
+  .tesla-home .site-footer{padding:25px 16px}
+}
